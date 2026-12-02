@@ -2,10 +2,11 @@ package br.edu.ufes.delivery.modelo;
 
 import java.math.BigDecimal;
 
-/** Cupons aceitos. O desconto é um percentual sobre o subtotal dos produtos. */
+// cupons aceitos pela lanchonete. o desconto é um percentual sobre o subtotal dos produtos
+// (não sobre o frete).
 public enum Cupom {
-    BEMVINDO10("10"),
-    LANCHE20("20");
+    BEMVINDO10("10"),   // 10% de desconto
+    LANCHE20("20");     // 20% de desconto
 
     private final BigDecimal percentual;
 
@@ -13,11 +14,13 @@ public enum Cupom {
         this.percentual = new BigDecimal(percentual);
     }
 
+    // usado pelo filtro aplicarcupom para calcular o desconto
     public BigDecimal getPercentual() {
         return percentual;
     }
 
-    /** Diz se existe um cupom com esse código. */
+    // diz se existe um cupom com esse código.
+    // usado pela validação: cupom que não existe (ex.: "GRATIS") rejeita o pedido.
     public static boolean existe(String codigo) {
         for (Cupom cupom : values()) {
             if (cupom.name().equals(codigo)) {
